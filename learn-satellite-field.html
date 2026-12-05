@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="Learn about Satellite Field — the ElectroBoost open-world space game RPG: explore 512 star systems, fly 105 ships, dive oceans, explore caves, run missions and claim planets.">
+<title>Learn about Satellite Field — ElectroBoost</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%232f9be8'/%3E%3Cellipse cx='50' cy='54' rx='46' ry='13' transform='rotate(-16 50 54)' stroke='%2335e0ff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#05070f;
+    --bg2:#0a0e1f;
+    --panel:#0d1226;
+    --panel2:#111834;
+    --line:#232c52;
+    --txt:#eef2ff;
+    --muted:#9aa7d4;
+    --cyan:#35e0ff;
+    --magenta:#ff4fd8;
+    --lime:#8dff57;
+    --amber:#ffc857;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(255,79,216,.14), transparent 60%),
+      radial-gradient(900px 480px at -10% 12%, rgba(53,224,255,.13), transparent 60%),
+      radial-gradient(700px 700px at 50% 115%, rgba(141,255,87,.07), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+    color:var(--txt);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .stars i{position:absolute;border-radius:50%;background:#cfe6ff;opacity:.55;animation:tw 3.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.18}50%{opacity:.75}}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 34px}
+
+  .backlink{
+    display:inline-block;font-size:.88rem;font-weight:700;color:var(--cyan);
+    text-decoration:none;padding:8px 2px;
+  }
+  .backlink:active{opacity:.7}
+
+  header{text-align:center;padding:10px 4px 4px}
+  h1{
+    font-size:1.9rem;font-weight:900;letter-spacing:.08em;line-height:1.1;
+    background:linear-gradient(92deg, var(--cyan) 5%, #7db4ff 45%, var(--magenta) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 34px rgba(53,224,255,.12);
+  }
+  .subtitle{margin-top:9px;color:var(--muted);font-size:1rem;line-height:1.5}
+  .beta-strip{
+    display:inline-block;margin-top:13px;padding:5px 14px;border-radius:999px;
+    border:1px solid rgba(255,200,87,.55);color:var(--amber);
+    font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    background:rgba(255,200,87,.07);
+  }
+
+  .play{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    margin-top:18px;padding:15px 18px;border-radius:14px;text-decoration:none;
+    font-size:1.06rem;font-weight:900;letter-spacing:.06em;color:#04121a;
+    background:linear-gradient(92deg, #27c8f2, #6ee7ff);
+    box-shadow:0 8px 26px rgba(53,224,255,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .play:active{transform:scale(.975)}
+
+  /* mini menu */
+  .menu{
+    margin-top:24px;border-radius:var(--radius);padding:16px 16px 10px;
+    border:1px solid var(--line);background:rgba(255,255,255,.025);
+  }
+  .menu h2{
+    text-align:center;font-size:.8rem;font-weight:900;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;margin-bottom:12px;
+  }
+  .menu nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding-bottom:6px}
+  .menu a{
+    font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03);
+    text-decoration:none;
+  }
+  .menu a:active{border-color:var(--cyan);color:#bdefff}
+
+  /* content sections */
+  .card{
+    margin-top:22px;border-radius:var(--radius);padding:22px 20px 20px;position:relative;
+    background:linear-gradient(165deg, var(--panel2), var(--panel) 62%);
+    border:1px solid var(--line);
+    box-shadow:0 18px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity:.9;
+  }
+  .card h2{font-size:1.3rem;font-weight:900;letter-spacing:.04em;line-height:1.2;color:#bdefff}
+  .card p{margin-top:11px;font-size:.97rem;line-height:1.58;color:#d7defa}
+  .card p b{color:var(--txt)}
+  .card ul{margin:11px 0 2px 20px}
+  .card li{font-size:.97rem;line-height:1.55;color:#d7defa;margin-top:6px}
+  .card li b{color:var(--txt)}
+  .card .note{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.5}
+  .card .note b{color:var(--amber);font-weight:800}
+  .steps{margin:12px 0 2px 0;list-style:none}
+  .steps li{display:flex;gap:12px;margin-top:12px}
+  .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.88rem;color:#04121a;
+    background:linear-gradient(135deg, var(--cyan), var(--magenta));
+    box-shadow:0 0 12px rgba(53,224,255,.3);
+  }
+  .steps li div{font-size:.97rem;line-height:1.55;color:#d7defa;padding-top:3px}
+  .steps li div b{color:var(--txt)}
+
+  /* Q&A */
+  .qa{margin-top:16px}
+  .qa:first-of-type{margin-top:12px}
+  .qa .q{font-size:.99rem;font-weight:800;color:var(--txt);line-height:1.45}
+  .qa .a{margin-top:5px;font-size:.95rem;line-height:1.58;color:#d7defa}
+  .qa .a b{color:var(--txt)}
+
+  footer{margin-top:28px;text-align:center}
+  .foot-main{font-size:.86rem;color:var(--muted);line-height:1.55}
+  .foot-main b{color:var(--amber)}
+  .tiny{margin-top:9px;font-size:.62rem;line-height:1.6;color:#5f6b96;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="backlink" href="index.html">← Back to the games</a>
+
+  <header>
+    <h1>SATELLITE FIELD</h1>
+    <p class="subtitle">Learn about the game — the galaxy, the ships, what there is to do out there, and answers to the questions players ask most.</p>
+    <div><span class="beta-strip">BETA — FREE TO PLAY</span></div>
+  </header>
+
+  <a class="play" href="https://teamprospect-lux.github.io/satellite-field/">▶&nbsp; PLAY SATELLITE FIELD</a>
+
+  <!-- ============ MINI MENU ============ -->
+  <section class="menu">
+    <h2>On this page</h2>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#getting-started">Getting started</a>
+      <a href="#galaxy">The galaxy</a>
+      <a href="#ships">Ships</a>
+      <a href="#things-to-do">Things to do</a>
+      <a href="#full-screen">Play it full screen</a>
+      <a href="#save">Your save</a>
+      <a href="#questions">Questions &amp; answers</a>
+    </nav>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="card" id="overview">
+    <h2>Overview</h2>
+    <p>Satellite Field is an <b>open-world space game RPG</b> from ElectroBoost that plays right in your browser — no downloads, no installs. You are a pilot in a living galaxy: fly between stars, land on planets, explore on foot and in the air, and make your fortune your own way.</p>
+    <p>Every world is different — jungles, ice worlds, ocean planets, crystal fields and stranger places — with its own plants, creatures, weather and secrets. It is a game about <b>exploration</b> first: go where you like, see what is out there, and stay as long as you want.</p>
+    <p>Satellite Field is connected to our Telegram tap game, <b>Crypto Rally</b>: while you play out here, your flying feeds taps into Crypto Rally's Heat meter. And your Satellite Field access code comes from inside Crypto Rally's menu.</p>
+  </section>
+
+  <!-- ============ GETTING STARTED ============ -->
+  <section class="card" id="getting-started">
+    <h2>Getting started</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Open the game</b> and tap <b>Press Start</b> on the start screen — calm and simple, nothing jumps out at you.</div></li>
+      <li><span class="num">2</span><div><b>Enter your access code</b> if the game asks for one. Your personal code is free — you will find it inside <b>Crypto Rally</b>, in the Space Game part of the menu.</div></li>
+      <li><span class="num">3</span><div><b>Your first flight:</b> you start in your ship. Take off, look around your first star system, and try landing on a planet — the game shows your height above the ground and your climb or sink rate as you fly, so landings are easy to judge.</div></li>
+      <li><span class="num">4</span><div><b>Get out and explore.</b> Land, step out, and walk the surface. Scan plants and creatures, look for sites and supply caches, and keep an eye on the sky — some creatures out there are <i>very</i> big.</div></li>
+    </ol>
+    <p class="note"><b>Tip:</b> Add the game to your home screen (see “Play it full screen” below) — it opens like a real app, in full screen, and your save stays on your device.</p>
+  </section>
+
+  <!-- ============ GALAXY ============ -->
+  <section class="card" id="galaxy">
+    <h2>The galaxy</h2>
+    <ul>
+      <li><b>512 star systems</b> to chart, each with its own planets.</li>
+      <li><b>108 kinds of worlds</b> — lush jungles, frozen tundra, fungal forests, dune deserts, volcanic worlds, ocean worlds, crystal worlds and many more, each with its own colours, plants and wildlife.</li>
+      <li><b>Real terrain:</b> some peaks tower and some valleys plunge. Ocean worlds have true deep water — the game shows your planet's depths, from shallow seas to trenches thousands of metres down.</li>
+      <li><b>Caves</b> with big, visible entrances — holes in the ground and openings in mountainsides — and always a way back out.</li>
+      <li><b>Weather</b> that changes as you explore, different on every world.</li>
+    </ul>
+  </section>
+
+  <!-- ============ SHIPS ============ -->
+  <section class="card" id="ships">
+    <h2>Ships</h2>
+    <ul>
+      <li><b>105 ships</b> to earn and fly, from your first starter ship to huge top-end hulls — every ship looks different in flight.</li>
+      <li><b>Upgrades</b> for your shield, engine, cargo hold and hyperdrive, up to 10 levels each — plus weapons and ship modules like wings and cores.</li>
+      <li><b>A ship voice</b> that talks to you in flight, and a glowing cockpit with working screens.</li>
+      <li><b>Star scooping:</b> fly near a star to gather fuel. Running low is never a dead end — the game is designed so you can never fully get stuck.</li>
+      <li><b>Ships can dive.</b> Your spaceship can go underwater like a submarine — watch your depth on screen, look for ocean life, and breach back out through the surface.</li>
+    </ul>
+  </section>
+
+  <!-- ============ THINGS TO DO ============ -->
+  <section class="card" id="things-to-do">
+    <h2>Things to do</h2>
+    <ul>
+      <li><b>Missions and jobs</b> at sites and outposts across the planets.</li>
+      <li><b>Planet control:</b> claim ground and work sites to raise your control of a planet — the game shows your control as a percentage.</li>
+      <li><b>Creatures big and small</b> — herds of giants walk some worlds, and the oceans are alive too.</li>
+      <li><b>Trade:</b> buy and sell trade goods between places, open supply caches, and build up your credits.</li>
+      <li><b>Battle raiders</b> who would rather take your cargo than earn their own.</li>
+      <li><b>Just explore.</b> No timer, no pressure — some pilots spend whole evenings on one beautiful world.</li>
+    </ul>
+    <p class="note"><b>Coming soon:</b> more outpost building and defences, and deeper trade between the places you control. We build Satellite Field update by update, and the galaxy keeps growing.</p>
+  </section>
+
+  <!-- ============ FULL SCREEN ============ -->
+  <section class="card" id="full-screen">
+    <h2>Play it full screen</h2>
+    <p>Satellite Field plays best added to your phone's home screen, where it opens full screen like an app. It takes about 10 seconds:</p>
+    <p style="margin-top:14px"><b>On iPhone (Safari):</b></p>
+    <ol class="steps">
+      <li><span class="num">1</span><div>Open the game in <b>Safari</b>.</div></li>
+      <li><span class="num">2</span><div>Tap the <b>Share</b> button (the square with an arrow pointing up).</div></li>
+      <li><span class="num">3</span><div>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</div></li>
+      <li><span class="num">4</span><div>Open the game from its new home-screen icon — full screen, every time.</div></li>
+    </ol>
+    <p style="margin-top:14px"><b>On Android (Chrome):</b></p>
+    <ol class="steps">
+      <li><span class="num">1</span><div>Open the game in <b>Chrome</b>.</div></li>
+      <li><span class="num">2</span><div>Tap the <b>⋮ menu</b> in the top corner.</div></li>
+      <li><span class="num">3</span><div>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then confirm.</div></li>
+      <li><span class="num">4</span><div>Open the game from its new home-screen icon.</div></li>
+    </ol>
+    <p>The game's own start screen has a “tap here” item in the top right with these same instructions.</p>
+  </section>
+
+  <!-- ============ SAVE ============ -->
+  <section class="card" id="save">
+    <h2>Your save</h2>
+    <p>Your Satellite Field save <b>lives on your device</b> — in the browser or home-screen app on the phone or computer you play on. That means:</p>
+    <ul>
+      <li>Your ships, credits and progress are right there when you come back on the <b>same device</b>.</li>
+      <li>A different device starts fresh, and clearing your browser's site data can clear the save — treat your main device as your pilot's home.</li>
+    </ul>
+    <p><b>Accounts — coming soon:</b> Satellite Field will use the <b>same ElectroBoost account</b> as Crypto Rally, so one login covers both games. That account link is not switched on for Satellite Field yet — for now, your save is on your device only.</p>
+  </section>
+
+  <!-- ============ Q&A ============ -->
+  <section class="card" id="questions">
+    <h2>Questions and answers</h2>
+
+    <div class="qa">
+      <p class="q">Is Satellite Field free?</p>
+      <p class="a">Yes. Satellite Field is <b>free to play</b> in your browser. There is nothing to buy to start flying.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Does it work offline?</p>
+      <p class="a">Honestly: the game <b>runs in your browser</b>, so you need an internet connection to load it. Once it is open it plays from your device and <b>your save is stored on your device</b> — but if the page cannot load, the game cannot start, so we do not promise full offline play.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">How do I get an access code?</p>
+      <p class="a">Access codes are issued <b>inside Crypto Rally</b> — open the Space Game item in Crypto Rally's menu and your personal code is there. It is free.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Who made Satellite Field?</p>
+      <p class="a"><b>ElectroBoost</b> — the same small team behind Crypto Rally and this website. Both games are in active beta and grow update by update.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Is there any real money in the game?</p>
+      <p class="a">No. Credits in Satellite Field are game money you earn by playing. The game never asks for your wallet or a deposit.</p>
+    </div>
+  </section>
+
+  <a class="play" href="https://teamprospect-lux.github.io/satellite-field/">▶&nbsp; PLAY SATELLITE FIELD</a>
+
+  <footer>
+    <p class="foot-main"><b>Satellite Field is in BETA</b> — free to play, and still growing.</p>
+    <p class="tiny">Satellite Field is an ElectroBoost game in active beta testing. Gameplay and features can change at any time, and saves are stored on your device. Nothing inside the game moves real funds. © ElectroBoost.</p>
+    <p style="margin-top:12px"><a class="backlink" href="index.html">← Back to the games</a></p>
+  </footer>
+
+</div>
+
+<script>
+  // starfield (CSS-only twinkle, generated dots — same as the hub)
+  (function(){
+    var box = document.getElementById('stars'), html = '', i, s;
+    for (i = 0; i < 70; i++) {
+      s = (Math.random() * 1.8 + 0.7).toFixed(1);
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' +
+              (Math.random() * 100).toFixed(1) + '%;width:' + s + 'px;height:' + s +
+              'px;animation-delay:' + (Math.random() * 3.5).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = html;
+  })();
+</script>
+</body>
+</html>

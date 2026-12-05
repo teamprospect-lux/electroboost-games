@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="Learn about Crypto Rally — how to play the ElectroBoost Telegram tap game: tap to earn points, pick your coin team, raise the Heat, and paper-trade with live prices.">
+<title>Learn about Crypto Rally — ElectroBoost</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%232f9be8'/%3E%3Cellipse cx='50' cy='54' rx='46' ry='13' transform='rotate(-16 50 54)' stroke='%2335e0ff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#05070f;
+    --bg2:#0a0e1f;
+    --panel:#0d1226;
+    --panel2:#111834;
+    --line:#232c52;
+    --txt:#eef2ff;
+    --muted:#9aa7d4;
+    --cyan:#35e0ff;
+    --magenta:#ff4fd8;
+    --lime:#8dff57;
+    --amber:#ffc857;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(255,79,216,.14), transparent 60%),
+      radial-gradient(900px 480px at -10% 12%, rgba(53,224,255,.13), transparent 60%),
+      radial-gradient(700px 700px at 50% 115%, rgba(141,255,87,.07), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+    color:var(--txt);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .stars i{position:absolute;border-radius:50%;background:#cfe6ff;opacity:.55;animation:tw 3.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.18}50%{opacity:.75}}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 34px}
+
+  .backlink{
+    display:inline-block;font-size:.88rem;font-weight:700;color:var(--cyan);
+    text-decoration:none;padding:8px 2px;
+  }
+  .backlink:active{opacity:.7}
+
+  header{text-align:center;padding:10px 4px 4px}
+  h1{
+    font-size:1.9rem;font-weight:900;letter-spacing:.08em;line-height:1.1;
+    background:linear-gradient(92deg, var(--magenta) 5%, #ff8ae6 45%, var(--cyan) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 34px rgba(255,79,216,.12);
+  }
+  .subtitle{margin-top:9px;color:var(--muted);font-size:1rem;line-height:1.5}
+  .beta-strip{
+    display:inline-block;margin-top:13px;padding:5px 14px;border-radius:999px;
+    border:1px solid rgba(255,200,87,.55);color:var(--amber);
+    font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    background:rgba(255,200,87,.07);
+  }
+
+  .play{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    margin-top:18px;padding:15px 18px;border-radius:14px;text-decoration:none;
+    font-size:1.06rem;font-weight:900;letter-spacing:.06em;color:#1c0516;
+    background:linear-gradient(92deg, #f243c8, #ff8ae6);
+    box-shadow:0 8px 26px rgba(255,79,216,.32);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .play:active{transform:scale(.975)}
+
+  /* mini menu */
+  .menu{
+    margin-top:24px;border-radius:var(--radius);padding:16px 16px 10px;
+    border:1px solid var(--line);background:rgba(255,255,255,.025);
+  }
+  .menu h2{
+    text-align:center;font-size:.8rem;font-weight:900;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;margin-bottom:12px;
+  }
+  .menu nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding-bottom:6px}
+  .menu a{
+    font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03);
+    text-decoration:none;
+  }
+  .menu a:active{border-color:var(--magenta);color:#ffd3f6}
+
+  /* content sections */
+  .card{
+    margin-top:22px;border-radius:var(--radius);padding:22px 20px 20px;position:relative;
+    background:linear-gradient(165deg, var(--panel2), var(--panel) 62%);
+    border:1px solid var(--line);
+    box-shadow:0 18px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg, transparent, var(--magenta), transparent);
+    opacity:.9;
+  }
+  .card h2{font-size:1.3rem;font-weight:900;letter-spacing:.04em;line-height:1.2;color:#ffd3f6}
+  .card p{margin-top:11px;font-size:.97rem;line-height:1.58;color:#d7defa}
+  .card p b{color:var(--txt)}
+  .card ul{margin:11px 0 2px 20px}
+  .card li{font-size:.97rem;line-height:1.55;color:#d7defa;margin-top:6px}
+  .card li b{color:var(--txt)}
+  .card .note{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.5}
+  .card .note b{color:var(--amber);font-weight:800}
+  .steps{margin:12px 0 2px 0;list-style:none}
+  .steps li{display:flex;gap:12px;margin-top:12px}
+  .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.88rem;color:#1c0516;
+    background:linear-gradient(135deg, var(--magenta), var(--cyan));
+    box-shadow:0 0 12px rgba(255,79,216,.3);
+  }
+  .steps li div{font-size:.97rem;line-height:1.55;color:#d7defa;padding-top:3px}
+  .steps li div b{color:var(--txt)}
+
+  /* Q&A */
+  .qa{margin-top:16px}
+  .qa:first-of-type{margin-top:12px}
+  .qa .q{font-size:.99rem;font-weight:800;color:var(--txt);line-height:1.45}
+  .qa .a{margin-top:5px;font-size:.95rem;line-height:1.58;color:#d7defa}
+  .qa .a b{color:var(--txt)}
+  .addr{
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:.74rem;color:#eaffdf;word-break:break-all;line-height:1.45;
+  }
+
+  footer{margin-top:28px;text-align:center}
+  .foot-main{font-size:.86rem;color:var(--muted);line-height:1.55}
+  .foot-main b{color:var(--amber)}
+  .tiny{margin-top:9px;font-size:.62rem;line-height:1.6;color:#5f6b96;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="backlink" href="index.html">← Back to the games</a>
+
+  <header>
+    <h1>CRYPTO RALLY</h1>
+    <p class="subtitle">Learn about the game — how to play, how Heat Mode works, and answers to the questions players ask most.</p>
+    <div><span class="beta-strip">BETA — PAPER MODE</span></div>
+  </header>
+
+  <a class="play" href="https://t.me/CryptoRallyEBoostBot">▶&nbsp; PLAY CRYPTO RALLY</a>
+
+  <!-- ============ MINI MENU ============ -->
+  <section class="menu">
+    <h2>On this page</h2>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#how-to-play">How to play</a>
+      <a href="#heat-mode">Heat Mode</a>
+      <a href="#trading">The trading side</a>
+      <a href="#energy">Energy &amp; recharge</a>
+      <a href="#account">Your account</a>
+      <a href="#questions">Questions &amp; answers</a>
+    </nav>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="card" id="overview">
+    <h2>Overview</h2>
+    <p>Crypto Rally is a friendly <b>tap game on Telegram</b> from ElectroBoost. You pick a coin team, tap to earn points, and build your balance — while the whole crowd of players together raises and lowers the game's <b>Heat</b>.</p>
+    <p>It is also the front door to the ElectroBoost universe: inside Crypto Rally you will find the link to our space game, <b>Satellite Field</b>, and your personal access code for it.</p>
+    <p>Everything in Crypto Rally is <b>paper mode</b> — points, balances and trading are simulated for fun and practice. No real money is ever used inside the game.</p>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section class="card" id="how-to-play">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Tap to earn points.</b> Tap the coin on the main screen. Every tap earns points, and bigger taps are worth more.</li>
+      <li><b>Watch for crits and jackpots.</b> Some taps land as critical hits worth several times more, and every so often a tap hits the jackpot — the biggest single prize.</li>
+      <li><b>Pick your coin team.</b> Choose the coin team you want to back. Your taps power your team and feed the shared Heat meter.</li>
+      <li><b>Build your balance.</b> Points add up into your balance. Spend points on upgrades and recharges, and use the trading side of the game to grow your paper balance even further.</li>
+      <li><b>Come back often.</b> Energy refills over time, so short visits through the day keep you earning.</li>
+    </ul>
+  </section>
+
+  <!-- ============ HEAT MODE ============ -->
+  <section class="card" id="heat-mode">
+    <h2>Heat Mode</h2>
+    <p>Heat Mode is where the two ElectroBoost games join together. While anyone is playing <b>Satellite Field</b>, their play sends a small steady stream of taps into Crypto Rally — so the more people are out exploring the galaxy, the more energy flows into the Rally.</p>
+    <ul>
+      <li><b>Heat rises</b> when taps come in faster than the target rate, and <b>falls</b> when things go quiet. Holding the Heat up in its hot zone is the crowd's shared goal.</li>
+      <li><b>Your taps still count.</b> Tapping in Crypto Rally adds to the same Heat, alongside the taps arriving from Satellite Field players.</li>
+      <li><b>It is all paper mode.</b> Heat is a game meter. It never places real trades and never touches real money.</li>
+    </ul>
+  </section>
+
+  <!-- ============ TRADING ============ -->
+  <section class="card" id="trading">
+    <h2>The trading side</h2>
+    <p>Crypto Rally also has a <b>paper trading</b> side, where you can practise buying and selling coins at <b>live market prices</b> — without risking a cent.</p>
+    <ul>
+      <li><b>$10,000 starting paper balance.</b> Every player starts with $10,000 of pretend money to trade with.</li>
+      <li><b>Real prices, pretend trades.</b> Prices follow the real market, but every buy and sell is simulated.</li>
+      <li><b>Never real money.</b> The game never asks for your wallet, your keys, or a deposit. If anything ever asks you to send real crypto to play, it is not us — close it and tell us through the Support button.</li>
+    </ul>
+  </section>
+
+  <!-- ============ ENERGY ============ -->
+  <section class="card" id="energy">
+    <h2>Energy and full recharge</h2>
+    <p>Tapping uses <b>energy</b>. As you tap, your energy runs down — when it is empty, it is time for a short break while it fills back up on its own.</p>
+    <ul>
+      <li><b>Energy refills by itself</b> over time, completely free. Just come back a little later.</li>
+      <li><b>Full recharge</b> fills your energy right back to the top straight away, and costs points from your balance. In the Telegram game, a full recharge also comes with a short ad — the recharge still works even if an ad cannot load.</li>
+      <li><b>Plan your taps:</b> steady tapping through the day earns more than one long burst.</li>
+    </ul>
+  </section>
+
+  <!-- ============ ACCOUNT ============ -->
+  <section class="card" id="account">
+    <h2>Your account</h2>
+    <p>You can <b>register and log in right inside the game</b>. An account attaches your progress to you, so it is yours and not just stored on one visit.</p>
+    <p>We confirm accounts in a simple way that needs no outside email service — <b>you send us one email</b>, and that proves the address is yours:</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Register</b> in the game with your email, a password and a username.</div></li>
+      <li><span class="num">2</span><div>The game shows an activation panel with a big button: <b>“Open my email — just press send.”</b> Tap it.</div></li>
+      <li><span class="num">3</span><div>Your email app opens with the message already written to us, with your personal code inside. <b>Just press send</b> — send it from the same email you registered with.</div></li>
+      <li><span class="num">4</span><div>We check our inbox every few minutes. When your email arrives, <b>your account switches on</b> and we reply to say you are in. <b>It may take 5 to 10 minutes for your account to be activated.</b></div></li>
+      <li><span class="num">5</span><div><b>Log in</b> in the game — if the activation screen is still showing, tap <b>“I've sent it — check now.”</b></div></li>
+    </ol>
+    <p class="note"><b>No email app?</b> The panel also shows our address and your code in plain text, so you can send the email yourself from any mail app or website.</p>
+    <p><b>Playing without an account always works.</b> You can skip registration completely and just play — playing without an account never blocks or changes the game. Register whenever you feel like it.</p>
+  </section>
+
+  <!-- ============ Q&A ============ -->
+  <section class="card" id="questions">
+    <h2>Questions and answers</h2>
+
+    <div class="qa">
+      <p class="q">Is Crypto Rally real money?</p>
+      <p class="a">No. Crypto Rally is in <b>BETA</b> and runs in <b>paper mode</b>: points, balances, Heat and trading are all simulated. The game never takes deposits and never moves real funds.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">What is EBoost?</p>
+      <p class="a">EBoost is the ElectroBoost coin, on the Polygon network. Its contract address is:<br><span class="addr">0x07911884fC1AcD41e5702c4aca019E9Eb0c0dA59</span><br>You do not need any EBoost to play — the game is free.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">What is ENOVA?</p>
+      <p class="a">ENOVA is the newest ElectroBoost token, also on the Polygon network. Its contract address is:<br><span class="addr">0xf8717d273d7076642d33260e06cc4db03b420820</span><br>You do not need any ENOVA to play — the game is free.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">I forgot my password. What do I do?</p>
+      <p class="a">Open the <b>Support</b> panel in the game and send us a message from there, telling us the email address on your account. We will help you get back in. (Password help by email is handled by a person, so it can take a little while — thanks for your patience.)</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Who do I ask for help?</p>
+      <p class="a">Tap the <b>Support button in the game</b> and write to us there. Support messages reach the ElectroBoost team directly, even if you are playing without an account.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Do I need an account to play?</p>
+      <p class="a">No. <b>Play without an account</b> is always there and the game plays exactly the same. An account simply attaches your progress to your own login.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">Where do I find Satellite Field?</p>
+      <p class="a">Inside Crypto Rally's menu there is a <b>Space Game</b> item with the link to Satellite Field and your personal access code for it. You can also read about it on this website's Satellite Field page.</p>
+    </div>
+  </section>
+
+  <a class="play" href="https://t.me/CryptoRallyEBoostBot">▶&nbsp; PLAY CRYPTO RALLY</a>
+
+  <footer>
+    <p class="foot-main"><b>Crypto Rally is in BETA</b> — paper mode, no real money in the game.</p>
+    <p class="tiny">Crypto Rally is an ElectroBoost game in active beta testing. Gameplay, points and features can change at any time. Nothing inside the game moves real funds. This page is a guide for players and is not financial advice. © ElectroBoost.</p>
+    <p style="margin-top:12px"><a class="backlink" href="index.html">← Back to the games</a></p>
+  </footer>
+
+</div>
+
+<script>
+  // starfield (CSS-only twinkle, generated dots — same as the hub)
+  (function(){
+    var box = document.getElementById('stars'), html = '', i, s;
+    for (i = 0; i < 70; i++) {
+      s = (Math.random() * 1.8 + 0.7).toFixed(1);
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' +
+              (Math.random() * 100).toFixed(1) + '%;width:' + s + 'px;height:' + s +
+              'px;animation-delay:' + (Math.random() * 3.5).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = html;
+  })();
+</script>
+</body>
+</html>

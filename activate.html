@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch on your Crypto Rally account — ElectroBoost</title>
+<style>
+  body { margin:0; background:#070812; color:#eef0ff; font-family: system-ui, -apple-system, sans-serif; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; }
+  .card { max-width:520px; width:100%; background:#10142a; border:1px solid #4fe3ff; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 0 32px rgba(79,227,255,.25); }
+  h1 { font-size:24px; margin:0 0 12px; color:#4fe3ff; }
+  p { line-height:1.55; color:#c9cdf5; }
+  .big { font-size:19px; color:#eef0ff; }
+  a.btn { display:inline-block; margin-top:14px; padding:13px 22px; border-radius:12px; background:linear-gradient(135deg,#233a8f,#7a1e6e); color:#fff; text-decoration:none; font-weight:700; border:1px solid #4fe3ff; }
+  .small { font-size:13px; color:#8f94c9; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="t">Switching on your account…</h1>
+  <p class="big" id="m">One moment — checking your link.</p>
+  <p class="small" id="s"></p>
+  <a class="btn" href="https://t.me/CryptoRallyEBoostBot">Open Crypto Rally</a>
+</div>
+<script>
+  var SB_URL = "https://scsertluijfwysthevjf.supabase.co", SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjc2VydGx1aWpmd3lzdGhldmpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzI2NTUsImV4cCI6MjExMTU0ODY1NX0.-XcVBeIKQU6i-JDA5d9nbGMIbVRPwPi0T7FxZa249Zs";
+  function set(t, m, s) { document.getElementById("t").textContent = t; document.getElementById("m").textContent = m; document.getElementById("s").textContent = s || ""; }
+  var q = new URLSearchParams(location.search);
+  var email = q.get("e"), code = q.get("c");
+  if (!email || !code) {
+    set("This link is missing something", "The link in your email did not come through whole.", "Open Crypto Rally and use the activation screen in the game instead — it has copy buttons for the email address and your code.");
+  } else {
+    fetch(SB_URL + "/rest/v1/rpc/activate_account", {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_email: email, p_code: code })
+    }).then(function (r) { return r.json(); }).then(function (ok) {
+      if (ok === true) {
+        set("You're in!", "Your Crypto Rally account is switched on.", "Head back to the game and log in with your email and password. You only activate once — every visit after this is just log in and play.");
+      } else {
+        set("That link did not match", "The code in this link does not match the account for that email.", "Open Crypto Rally and use the activation screen in the game instead — it has copy buttons for the email address and your code.");
+      }
+    }).catch(function () {
+      set("Could not check just now", "The account server did not answer.", "Wait a minute and tap your email link again — or use the activation screen in the game.");
+    });
+  }
+</script>
+</body>
+</html>
